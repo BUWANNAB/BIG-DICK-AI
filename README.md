@@ -1,4 +1,4 @@
-# AI Digital Human Platform
+# BIG-DICK-AI
 
 基于大语言模型的 AI 数字人交互平台。
 
