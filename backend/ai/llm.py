@@ -1,27 +1,25 @@
-import requests
+from openai import OpenAI
+import os
 
 
-OLLAMA_URL = "http://localhost:11434/api/chat"
+client = OpenAI(
+    api_key="sk-YOUR_API",
+    base_url="https://api.deepseek.com"
+)
 
-MODEL = "llama3"
 
 
 def chat_with_ai(messages):
 
-    data = {
-        "model": MODEL,
-        "messages": messages,
-        "stream": False
-    }
+    response = client.chat.completions.create(
 
+        model="deepseek-chat",
 
-    response = requests.post(
-        OLLAMA_URL,
-        json=data
+        messages=messages,
+
+        temperature=0.7
+
     )
 
 
-    result = response.json()
-
-
-    return result["message"]["content"]
+    return response.choices[0].message.content

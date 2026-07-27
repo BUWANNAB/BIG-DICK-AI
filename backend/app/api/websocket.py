@@ -1,54 +1,32 @@
 from fastapi import APIRouter, WebSocket
 
-import requests
-import json
-
-
 from database.db import SessionLocal
-
 from database.models import Message, Session
 
+from ai.llm import chat_with_ai
 
 
 router = APIRouter()
 
 
 
-OLLAMA_URL = (
-    "http://localhost:11434/api/chat"
-)
-
-
-MODEL="llama3"
-
-
-
-
-@router.websocket(
-    "/ws/chat"
-)
+@router.websocket("/ws/chat")
 async def chat_socket(
-    websocket:WebSocket
+    websocket: WebSocket
 ):
 
-
     await websocket.accept()
-
 
 
     db = SessionLocal()
 
 
-
     try:
-
 
         while True:
 
 
-
             data = await websocket.receive_json()
-
 
 
             user_text = data["message"]
@@ -61,20 +39,17 @@ async def chat_socket(
 
 
 
-            # 创建聊天会话
+            # 创建会话
 
             exist = db.query(
                 Session
             ).filter(
-
                 Session.session_id == session_id
-
             ).first()
 
 
 
             if not exist:
-
 
                 new_session = Session(
 
@@ -84,19 +59,13 @@ async def chat_socket(
 
                 )
 
-
-                db.add(
-                    new_session
-                )
-
+                db.add(new_session)
 
                 db.commit()
 
 
 
-
             # 保存用户消息
-
 
             user_msg = Message(
 
@@ -109,9 +78,7 @@ async def chat_socket(
             )
 
 
-            db.add(
-                user_msg
-            )
+            db.add(user_msg)
 
             db.commit()
 
@@ -123,7 +90,7 @@ async def chat_socket(
                 Message
             ).filter(
 
-                Message.session_id==session_id
+                Message.session_id == session_id
 
             ).order_by(
 
@@ -133,87 +100,38 @@ async def chat_socket(
 
 
 
-            messages=[]
-
+            messages = []
 
 
             for msg in history:
 
                 messages.append({
 
-                    "role":msg.role,
+                    "role": msg.role,
 
-                    "content":msg.content
+                    "content": msg.content
 
                 })
 
 
 
+            # 调用 DeepSeek
 
-            response=requests.post(
-
-                OLLAMA_URL,
-
-                json={
-
-                    "model":MODEL,
-
-                    "messages":messages,
-
-                    "stream":True
-
-                },
-
-                stream=True
-
+            reply = chat_with_ai(
+                messages
             )
 
 
 
-            reply=""
+            # 流式返回（模拟）
 
-
-
-            for line in response.iter_lines():
-
-                if not line:
-
-                    continue
-
-
-
-                chunk=json.loads(
-
-                    line.decode()
-
-                )
-
-
-
-                text = chunk.get(
-                    "message",
-                    {}
-                ).get(
-                    "content",
-                    ""
-                )
-
-
-
-                if text:
-
-
-                    reply += text
-
-
-                    await websocket.send_text(
-                        text
-                    )
+            await websocket.send_text(
+                reply
+            )
 
 
 
             # 保存AI回复
-
 
             ai_msg = Message(
 

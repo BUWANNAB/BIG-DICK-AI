@@ -11,23 +11,23 @@ from ai.llm import chat_with_ai
 router = APIRouter()
 
 
-
 class ChatRequest(BaseModel):
 
-    message:str
+    message: str
 
-    session_id:str="default"
+    session_id: str = "default"
 
 
 
 @router.post("/chat")
 def chat(
-    request:ChatRequest,
-    db:Session=Depends(get_db)
+    request: ChatRequest,
+    db: Session = Depends(get_db)
 ):
 
-
-    # 保存用户消息
+    # =========================
+    # 1. 保存用户消息
+    # =========================
 
     user_msg = Message(
         session_id=request.session_id,
@@ -37,39 +37,52 @@ def chat(
 
     db.add(user_msg)
 
+    # 立即刷新，让下面查询能看到这条消息
+    db.flush()
 
-    # 查询历史
+
+
+    # =========================
+    # 2. 查询聊天历史
+    # =========================
 
     history = db.query(
         Message
     ).filter(
-        Message.session_id ==
-        request.session_id
+        Message.session_id == request.session_id
+    ).order_by(
+        Message.id
     ).all()
 
 
 
-    messages=[]
+    messages = []
 
 
     for item in history:
 
         messages.append(
             {
-                "role":item.role,
-                "content":item.content
+                "role": item.role,
+                "content": item.content
             }
         )
 
 
-    # 调AI
+
+    # =========================
+    # 3. 调用 DeepSeek / LLM
+    # =========================
 
     reply = chat_with_ai(
         messages
     )
 
 
-    # 保存AI回复
+
+    # =========================
+    # 4. 保存 AI 回复
+    # =========================
 
     ai_msg = Message(
         session_id=request.session_id,
@@ -84,10 +97,13 @@ def chat(
 
 
 
+    # =========================
+    # 5. 返回结果
+    # =========================
+
     return {
 
-        "reply":reply,
+        "reply": reply,
 
-        "session_id":
-        request.session_id
+        "session_id": request.session_id
     }

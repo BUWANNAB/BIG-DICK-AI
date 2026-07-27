@@ -284,11 +284,11 @@ onBeforeUnmount(()=>{
 
 <div class="header">
 
- Demo0.01
+ 大迪克AI
 
 <span>
 
-llama3 · 在线
+Dickseek · 在线
 
 </span>
 
