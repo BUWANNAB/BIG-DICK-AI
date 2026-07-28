@@ -7,6 +7,7 @@ import {
 } from "vue"
 
 
+
 const sessions = ref([])
 
 
@@ -32,6 +33,8 @@ const emit = defineEmits([
 
 
 
+
+
 async function loadSessions(){
 
 
@@ -42,18 +45,14 @@ async function loadSessions(){
     )
 
 
-    sessions.value =
-        await res.json()
-
-
-
-    console.log(
-        "历史记录:",
-        sessions.value
-    )
+    sessions.value = await res.json()
 
 
 }
+
+
+
+
 
 async function deleteSession(id){
 
@@ -71,12 +70,14 @@ async function deleteSession(id){
     )
 
 
-    //重新加载列表
-
     loadSessions()
 
 
 }
+
+
+
+
 
 function selectSession(id){
 
@@ -86,6 +87,7 @@ function selectSession(id){
     )
 
 }
+
 
 
 
@@ -99,11 +101,14 @@ function newChat(){
 
 
 
+
 onMounted(()=>{
 
     loadSessions()
 
 })
+
+
 
 
 
@@ -120,7 +125,9 @@ watch(
 )
 
 
+
 </script>
+
 
 
 
@@ -128,6 +135,46 @@ watch(
 
 
 <div class="sidebar">
+
+
+
+<div class="brand">
+
+
+<img
+
+src="/logo.svg"
+
+class="logo"
+
+/>
+
+
+
+<div>
+
+
+<h2>
+
+BIGDK AI
+
+</h2>
+
+
+<p>
+
+AI Assistant
+
+</p>
+
+
+</div>
+
+
+</div>
+
+
+
 
 
 <button
@@ -138,46 +185,68 @@ class="new-chat"
 
 >
 
-<span class="icon">
-＋
+
+<span>
+
++
+
 </span>
 
+
 新建聊天
+
 
 </button>
 
 
 
 
+
 <div class="title">
 
+
 历史聊天
+
 
 </div>
 
 
 
 
+
+<div class="sessions">
+
+
 <div
+
 
 class="item"
 
+
 v-for="item in sessions"
 
+
 :key="item.session_id"
+
+
 
 >
 
 
-<span
+<div
+
+class="name"
 
 @click="selectSession(item.session_id)"
 
 >
 
-{{item.title}}
 
-</span>
+{{item.title || "新的聊天"}}
+
+
+</div>
+
 
 
 
@@ -187,9 +256,50 @@ v-for="item in sessions"
 
 >
 
-🗑
+删除
 
 </button>
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+<div class="profile">
+
+
+<img
+
+src="/user-avatar.svg"
+
+/>
+
+
+<div>
+
+
+<p>
+
+BIGDK User
+
+</p>
+
+
+<span>
+
+AI Member
+
+</span>
+
+
+</div>
+
 
 
 </div>
@@ -204,228 +314,367 @@ v-for="item in sessions"
 
 
 
+
+
 <style scoped>
 
 
 .sidebar{
 
+
 width:280px;
 
-height:100vh;
 
-background:#202123;
+height:100%;
 
-color:white;
 
-padding:15px;
+padding:25px 18px;
+
+
+position:relative;
+
+
+z-index:3;
+
+
+
+background:
+
+rgba(255,255,255,.65);
+
+
+
+backdrop-filter:
+
+blur(20px);
+
+
+
+border-right:
+
+1px solid rgba(255,120,170,.2);
+
 
 }
+
+
+
+.brand{
+
+
+display:flex;
+
+
+align-items:center;
+
+
+gap:12px;
+
+
+margin-bottom:30px;
+
+
+}
+
+
+
+.logo{
+
+
+width:48px;
+
+
+height:48px;
+
+
+border-radius:14px;
+
+
+object-fit:cover;
+
+
+}
+
+
+
+h2{
+
+
+margin:0;
+
+
+color:#ff4f91;
+
+
+font-size:24px;
+
+
+}
+
+
+
+.brand p{
+
+
+margin:3px 0;
+
+
+font-size:12px;
+
+
+color:#999;
+
+
+}
+
 
 
 
 .new-chat{
 
+
 width:100%;
 
-height:46px;
 
-display:flex;
-
-align-items:center;
-
-justify-content:center;
-
-gap:8px;
+height:48px;
 
 
-background:#343541;
 
-border:1px solid #565869;
+border:none;
 
-border-radius:10px;
+
+border-radius:18px;
+
+
+
+background:
+
+linear-gradient(
+
+135deg,
+
+#ff7db5,
+
+#ff4f91
+
+);
+
 
 
 color:white;
 
-font-size:15px;
+
+font-size:16px;
 
 
-cursor:pointer;
-
-
-transition:
-
-all .2s ease;
-
-
-}
-
-
-.new-chat:hover{
-
-background:#10a37f;
-
-border-color:#10a37f;
-
-
-transform:
-
-translateY(-2px);
-
-
-box-shadow:
-
-0 8px 20px rgba(16,163,127,.25);
+font-weight:600;
 
 
 }
 
 
 
-.new-chat:active{
+.new-chat span{
 
 
-transform:
-
-scale(.96);
+font-size:25px;
 
 
 }
 
-
-
-.icon{
-
-font-size:20px;
-
-}
 
 
 
 .title{
 
-margin-top:25px;
 
-color:#aaa;
+margin:30px 0 15px;
+
+
+color:#999;
+
+
+font-size:14px;
+
 
 }
+
+
 
 
 
 .item{
 
 
-margin-top:10px;
-
-padding:12px;
+display:flex;
 
 
-border-radius:10px;
+justify-content:space-between;
+
+
+align-items:center;
+
+
+
+padding:12px 15px;
+
+
+margin-bottom:10px;
+
+
+
+border-radius:15px;
+
+
+transition:.25s;
+
+
+}
+
+
+
+.item:hover{
+
+
+background:#ffe4ef;
+
+
+}
+
+
+
+
+
+.name{
+
+
+flex:1;
 
 
 cursor:pointer;
 
 
-transition:
-
-all .2s;
+overflow:hidden;
 
 
-color:#ddd;
+white-space:nowrap;
 
 
-}
-
-
-
-.item:hover{
-
-
-background:#343541;
-
-
-transform:
-
-translateX(5px);
-
-
-color:white;
+text-overflow:ellipsis;
 
 
 }
 
 
 
-.item:active{
-
-
-transform:
-
-scale(.98);
-
-
-}
-
-
-.item:hover{
-
-background:#343541;
-
-}
-
-
-
-.bottom{
-
-position:absolute;
-
-bottom:20px;
-
-}
-
-
-.item{
-
-display:flex;
-
-justify-content:space-between;
-
-align-items:center;
-
-}
 
 
 .item button{
 
-background:none;
 
 border:none;
 
-cursor:pointer;
+
+background:none;
+
+
+color:#ff4f91;
+
 
 opacity:0;
 
-transition:.2s;
 
 }
+
 
 
 .item:hover button{
 
+
 opacity:1;
 
-}
-
-
-.item button:hover{
-
-transform:scale(1.2);
 
 }
 
 
 
 
+
+.profile{
+
+
+position:absolute;
+
+
+bottom:25px;
+
+
+left:18px;
+
+
+right:18px;
+
+
+
+padding:12px;
+
+
+display:flex;
+
+
+gap:12px;
+
+
+align-items:center;
+
+
+
+background:white;
+
+
+border-radius:20px;
+
+
+}
+
+
+
+.profile img{
+
+
+width:40px;
+
+
+height:40px;
+
+
+border-radius:50%;
+
+
+}
+
+
+
+.profile p{
+
+
+margin:0;
+
+
+}
+
+
+
+.profile span{
+
+
+font-size:12px;
+
+
+color:#999;
+
+
+}
 
 
 </style>

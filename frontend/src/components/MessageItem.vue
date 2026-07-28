@@ -1,17 +1,21 @@
 <script setup>
 
+
 import MarkdownIt from "markdown-it"
 
 
-const md = new MarkdownIt()
+
+const md=new MarkdownIt({
+
+breaks:true
+
+})
+
 
 
 defineProps({
 
-  message:{
-    type:Object,
-    required:true
-  }
+message:Object
 
 })
 
@@ -19,22 +23,48 @@ defineProps({
 </script>
 
 
+
+
 <template>
 
+
 <div
+
 class="message"
+
 :class="message.role"
+
 >
 
 
-<div class="avatar">
+<img
 
-{{ message.role==="user" ? " " : " " }}
+class="avatar"
 
-</div>
+:src="
+
+message.role==='assistant'
+
+?
+
+'/ai-avatar.svg'
+
+:
+
+'/user-avatar.svg'
+
+"
 
 
-<div class="content"
+/>
+
+
+
+
+
+<div
+
+class="content"
 
 v-html="md.render(message.content)"
 
@@ -44,36 +74,39 @@ v-html="md.render(message.content)"
 </div>
 
 
+
 </div>
+
 
 </template>
 
 
 
+
 <style scoped>
+
 
 .message{
 
+
 display:flex;
 
-width:100%;
 
 margin-bottom:25px;
 
+
+gap:15px;
+
+
 }
+
 
 
 .user{
 
-justify-content:flex-end;
 
-}
+flex-direction:row-reverse;
 
-
-
-.assistant{
-
-justify-content:flex-start;
 
 }
 
@@ -81,9 +114,18 @@ justify-content:flex-start;
 
 .avatar{
 
-font-size:30px;
 
-margin:0 15px;
+width:45px;
+
+
+height:45px;
+
+
+border-radius:50%;
+
+
+object-fit:cover;
+
 
 }
 
@@ -91,25 +133,18 @@ margin:0 15px;
 
 .content{
 
-max-width:800px;
 
-padding:15px 20px;
+max-width:750px;
 
-border-radius:15px;
+
+padding:18px 22px;
+
+
+border-radius:22px;
+
 
 line-height:1.7;
 
-font-size:16px;
-
-}
-
-
-
-.user .content{
-
-background:#10a37f;
-
-color:white;
 
 }
 
@@ -117,47 +152,49 @@ color:white;
 
 .assistant .content{
 
-background:#444654;
 
-color:#eee;
-
-}
-
-.message{
+background:white;
 
 
-animation:
-
-fadeIn .25s ease;
+color:#444;
 
 
 }
 
 
 
-@keyframes fadeIn{
+.user .content{
 
 
-from{
-
-opacity:0;
-
-transform:
-translateY(10px);
-
-}
+background:#ff4f91;
 
 
-to{
-
-opacity:1;
-
-transform:
-translateY(0);
-
-}
+color:white;
 
 
 }
+
+
+
+.content :deep(pre){
+
+
+background:#20202a;
+
+
+color:white;
+
+
+padding:15px;
+
+
+border-radius:15px;
+
+
+overflow:auto;
+
+
+}
+
 
 </style>

@@ -1,67 +1,147 @@
 <template>
 
+
 <div class="human">
 
-  <div class="avatar">
-    🤖
-  </div>
+
+<div class="avatar-box">
 
 
-  <h3>
-    AI助手
-  </h3>
+<img
 
+src="/digital-human.png"
 
-  <p>
-    🟢 在线
-  </p>
+/>
 
 
 </div>
 
+
+
+<h2>
+
+BIGDK AI
+
+</h2>
+
+
+
+<p>
+
+智能助手
+
+</p>
+
+
+
+
+<div class="status">
+
+在线运行
+
+</div>
+
+
+
+</div>
+
+
+
 </template>
+
+
 
 
 <style scoped>
 
+
 .human{
+
 
 height:100%;
 
-width:100%;
+
+background:
+
+rgba(255,255,255,.65);
+
+
+
+backdrop-filter:
+
+blur(20px);
+
+
+
+border-radius:30px;
+
+
 
 display:flex;
 
+
 flex-direction:column;
 
-justify-content:center;
 
 align-items:center;
 
-background:white;
 
-border-radius:15px;
+justify-content:center;
+
+
 
 box-shadow:
-0 5px 20px rgba(0,0,0,0.08);
+
+0 20px 50px rgba(255,100,150,.15);
+
 
 }
 
 
 
-.avatar{
+.avatar-box{
 
-font-size:100px;
+
+width:160px;
+
+
+height:160px;
+
+
+border-radius:50%;
+
+
+overflow:hidden;
+
 
 }
 
 
 
-h3{
+.avatar-box img{
 
-margin:15px 0 5px;
 
-font-size:22px;
+width:100%;
+
+
+height:100%;
+
+
+object-fit:cover;
+
+
+}
+
+
+
+h2{
+
+
+margin-top:25px;
+
+
+color:#ff4f91;
+
 
 }
 
@@ -69,9 +149,31 @@ font-size:22px;
 
 p{
 
-color:#16a34a;
 
-font-size:16px;
+color:#999;
+
+
+}
+
+
+
+.status{
+
+
+margin-top:20px;
+
+
+padding:8px 25px;
+
+
+border-radius:20px;
+
+
+background:#ffe5ef;
+
+
+color:#ff4f91;
+
 
 }
 
