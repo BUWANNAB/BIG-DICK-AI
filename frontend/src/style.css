@@ -187,3 +187,63 @@ overflow:hidden;
 }
 
 
+/* 手机适配 */
+@media (max-width: 768px) {
+
+  body {
+    overflow-x: hidden;
+  }
+
+  #app {
+    width: 100%;
+    height: 100vh;
+  }
+
+  .container {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    display: none;
+  }
+
+  .chat-box {
+    width: 100%;
+    height: 70vh;
+  }
+
+  .digital-human {
+    width: 100%;
+    height: 30vh;
+  }
+
+}
+
+
+/* 图片和数字人移动端适配 */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+
+/* 手机输入框适配 */
+input,
+textarea {
+    font-size: 16px;
+}
+
+
+/* 手机端布局 */
+@media (max-width: 768px) {
+
+    body {
+        overflow-x: hidden;
+    }
+
+    #app {
+        width: 100%;
+        height: 100vh;
+    }
+
+}

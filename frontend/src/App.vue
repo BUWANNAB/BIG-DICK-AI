@@ -8,10 +8,9 @@ import DigitalHuman from "./components/DigitalHuman.vue"
 
 
 
-const currentSession = ref(
-    crypto.randomUUID()
-)
-
+const sessionId = crypto.randomUUID
+  ? crypto.randomUUID()
+  : Date.now().toString() + Math.random().toString(36).substring(2)
 
 
 const refreshHistory = ref(0)
